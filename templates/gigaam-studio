@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+BASE="$HOME/.local/share/gigaam-transcriber"
+APP="$BASE/app.py"
+
+if ! systemctl --user is-active --quiet gigaam-dictate.service; then
+    echo "gigaam-studio: сервис gigaam-dictate неактивен — пытаюсь запустить..." >&2
+    if ! systemctl --user start gigaam-dictate.service; then
+        echo "gigaam-studio: НЕ УДАЛОСЬ запустить сервис (проверьте 'systemctl --user status gigaam-dictate.service')." >&2
+        echo "gigaam-studio: приложение откроется, но расшифровка будет недоступна." >&2
+    fi
+fi
+
+exec python3 "$APP"

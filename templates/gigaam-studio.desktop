@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=GigaAM Transcriber
+Comment=Расшифровка аудио/видео через GigaAM-v4
+Exec=%h/.local/bin/gigaam-studio
+Icon=micro
+Categories=AudioVideo;Audio;
+Terminal=false
+StartupNotify=true
